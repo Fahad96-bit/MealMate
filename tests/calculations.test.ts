@@ -4,7 +4,6 @@ import {
   calculateCalorieProgress,
   formatNutritionValue,
   formatCalories,
-  getWeekDateRange
 } from '../src/utils/calculations';
 import { Meal } from '../src/types';
 

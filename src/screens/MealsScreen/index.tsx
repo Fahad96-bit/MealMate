@@ -186,7 +186,7 @@ export default function MealsScreen() {
               meal={item}
               onEdit={handleEditMeal}
               onDelete={handleDeleteMeal}
-              isPending={item.isPending}
+              isPending={'isPending' in item ? (item as any).isPending : false}
             />
           )}
           contentContainerStyle={styles.listContainer}

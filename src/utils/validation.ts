@@ -1,9 +1,4 @@
-import { MealFormData } from '../types';
-
-export interface ValidationError {
-  field: keyof MealFormData;
-  message: string;
-}
+import { MealFormData, ValidationError } from '../types';
 
 export function validateMealForm(data: MealFormData): ValidationError[] {
   const errors: ValidationError[] = [];

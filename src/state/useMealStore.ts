@@ -9,7 +9,7 @@ interface MealStore extends AppState {
   addMeal: (mealData: MealFormData) => Promise<void>;
   updateMeal: (id: string, mealData: MealFormData) => Promise<void>;
   deleteMeal: (id: string) => Promise<void>;
-  syncMeals: () => Promise<void>;
+  syncMeals: () => Promise<{ success: boolean; error?: string; changes?: Meal[] }>;
   setWeeklyGoal: (goal: number) => Promise<void>;
   loadWeeklyGoal: () => Promise<void>;
   setError: (error: string | null) => void;
@@ -144,11 +144,18 @@ export const useMealStore = create<MealStore>((set, get) => ({
           isLoading: false 
         });
       }
+      
+      return result;
     } catch (error) {
+      const errorResult = { 
+        success: false, 
+        error: error instanceof Error ? error.message : 'Sync failed' 
+      };
       set({ 
-        error: error instanceof Error ? error.message : 'Sync failed',
+        error: errorResult.error,
         isLoading: false 
       });
+      return errorResult;
     }
   },
 

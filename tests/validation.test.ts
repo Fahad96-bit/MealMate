@@ -2,10 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { 
   validateMealForm, 
   getFieldError, 
-  hasErrors,
-  ValidationError
+  hasErrors
 } from '../src/utils/validation';
-import { MealFormData } from '../src/types';
+import { MealFormData, ValidationError } from '../src/types';
 
 const validMealData: MealFormData = {
   title: 'Chicken Salad',

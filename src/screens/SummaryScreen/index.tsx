@@ -20,7 +20,6 @@ export default function SummaryScreen() {
     meals,
     pendingMeals,
     weeklyCalorieGoal,
-    isLoading,
     error,
     loadMeals,
     setWeeklyGoal,

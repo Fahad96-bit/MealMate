@@ -59,3 +59,8 @@ export interface WeeklyGoal {
   carbs: number;
   fat: number;
 }
+
+export interface ValidationError {
+  field: keyof MealFormData;
+  message: string;
+}
